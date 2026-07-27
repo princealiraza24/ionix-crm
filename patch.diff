@@ -1,0 +1,41 @@
+--- app/src/main/java/com/example/data/dao/CrmDao.kt
++++ app/src/main/java/com/example/data/dao/CrmDao.kt
+@@ -19,10 +19,13 @@
+     @Query("SELECT * FROM tasks ORDER BY isCompleted ASC, id DESC")
+     fun getAllTasks(): Flow<List<TaskEntity>>
+ 
++    @Query("SELECT * FROM tasks WHERE id = :id LIMIT 1")
++    suspend fun getTaskById(id: Int): TaskEntity?
++
+     @Insert(onConflict = OnConflictStrategy.REPLACE)
+     suspend fun insertTask(task: TaskEntity): Long
+ 
+     @Update
+     suspend fun updateTask(task: TaskEntity)
+ 
+@@ -32,10 +35,13 @@
+     @Query("SELECT * FROM meetings ORDER BY date ASC, time ASC")
+     fun getAllMeetings(): Flow<List<MeetingEntity>>
+ 
++    @Query("SELECT * FROM meetings WHERE id = :id LIMIT 1")
++    suspend fun getMeetingById(id: Int): MeetingEntity?
++
+     @Insert(onConflict = OnConflictStrategy.REPLACE)
+     suspend fun insertMeeting(meeting: MeetingEntity): Long
+ 
+     @Update
+     suspend fun updateMeeting(meeting: MeetingEntity)
+ 
+@@ -45,10 +51,13 @@
+     @Query("SELECT * FROM invoices ORDER BY id DESC")
+     fun getAllInvoices(): Flow<List<InvoiceEntity>>
+ 
++    @Query("SELECT * FROM invoices WHERE id = :id LIMIT 1")
++    suspend fun getInvoiceById(id: Int): InvoiceEntity?
++
+     @Insert(onConflict = OnConflictStrategy.REPLACE)
+-    suspend fun insertInvoice(invoice: InvoiceEntity)
++    suspend fun insertInvoice(invoice: InvoiceEntity): Long
+ 
+     @Update
+     suspend fun updateInvoice(invoice: InvoiceEntity)

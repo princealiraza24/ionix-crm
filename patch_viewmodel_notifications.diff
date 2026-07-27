@@ -1,0 +1,45 @@
+--- app/src/main/java/com/example/ui/viewmodel/CrmViewModel.kt
++++ app/src/main/java/com/example/ui/viewmodel/CrmViewModel.kt
+@@ -118,7 +118,9 @@
+     }
+ 
+     private fun scheduleTaskReminder(task: TaskEntity) {
+-        NotificationHelper.scheduleTaskReminder(context, task)
++        if (notificationsEnabled.value) {
++            NotificationHelper.scheduleTaskReminder(context, task)
++        }
+     }
+     
+     fun deleteTask(task: TaskEntity) {
+@@ -154,7 +156,9 @@
+     }
+ 
+     private fun scheduleMeetingReminder(meeting: MeetingEntity) {
+-        NotificationHelper.scheduleMeetingReminder(context, meeting)
++        if (notificationsEnabled.value) {
++            NotificationHelper.scheduleMeetingReminder(context, meeting)
++        }
+     }
+ 
+     fun addInvoice(invoice: InvoiceEntity) {
+@@ -160,7 +164,9 @@
+     fun addInvoice(invoice: InvoiceEntity) {
+         viewModelScope.launch {
+             val id = repository.insertInvoice(invoice)
+-            NotificationHelper.scheduleInvoiceReminder(context, invoice.copy(id = id.toInt()))
++            if (notificationsEnabled.value) {
++                NotificationHelper.scheduleInvoiceReminder(context, invoice.copy(id = id.toInt()))
++            }
+         }
+     }
+ 
+@@ -167,7 +173,9 @@
+     fun updateInvoice(invoice: InvoiceEntity) {
+         viewModelScope.launch {
+             repository.updateInvoice(invoice)
+-            NotificationHelper.scheduleInvoiceReminder(context, invoice)
++            if (notificationsEnabled.value) {
++                NotificationHelper.scheduleInvoiceReminder(context, invoice)
++            }
+         }
+     }

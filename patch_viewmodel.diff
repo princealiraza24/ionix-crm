@@ -1,0 +1,20 @@
+--- app/src/main/java/com/example/ui/viewmodel/CrmViewModel.kt
++++ app/src/main/java/com/example/ui/viewmodel/CrmViewModel.kt
+@@ -30,10 +30,15 @@
+ 
+ @HiltViewModel
+ class CrmViewModel @Inject constructor(
+     private val repository: CrmRepository,
+-    @ApplicationContext private val context: Context
++    @ApplicationContext private val context: Context,
++    private val settingsManager: SettingsManager
+ ) : ViewModel() {
+ 
++    val themeMode = settingsManager.themeMode.stateIn(viewModelScope, SharingStarted.WhileSubscribed(5000), ThemeMode.SYSTEM)
++    val notificationsEnabled = settingsManager.notificationsEnabled.stateIn(viewModelScope, SharingStarted.WhileSubscribed(5000), true)
++
++    fun setThemeMode(mode: ThemeMode) = viewModelScope.launch { settingsManager.setThemeMode(mode) }
++    fun setNotificationsEnabled(enabled: Boolean) = viewModelScope.launch { settingsManager.setNotificationsEnabled(enabled) }
++
+     val clients: StateFlow<List<ClientEntity>> = repository.allClients
+         .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5000), emptyList())
